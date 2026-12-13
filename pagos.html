@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperium Threads | Finalizar Compra y Pagos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Imperium Threads Logo" class="logo-img">
+            <span>IMPERIUM THREADS</span>
+        </a>
+
+        <div class="header-acciones">
+            <nav class="nav-menu">
+                <a href="index.html">Inicio</a>
+                <a href="index2.html">Catálogo</a>
+                <a href="index3.html">Contacto</a>
+            </nav>
+
+            <button class="btn-user-nav" id="btn-usuario-nav" onclick="abrirModalUsuario()" title="Iniciar sesión o registrarse">
+                👤 <span id="nav-usuario-texto">Ingresar</span>
+            </button>
+
+            <button class="btn-cart-nav" onclick="abrirCarrito()" title="Ver Carrito de Compras">
+                🛒 <span>Carrito</span>
+                <span class="cart-badge-count" style="display:none">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- PORTADA COMPACTA -->
+        <section class="contacto-portada contacto-portada-compacta">
+            <span class="etiqueta">CHECKOUT SEGURO</span>
+            <h1>Finalizar Compra</h1>
+            <p>Completa tus datos de entrega, elige tu medio de pago y recibe tu comprobante de orden al instante.</p>
+        </section>
+
+        <!-- SECCIÓN 1: FORMULARIO DE CHECKOUT Y RESUMEN (conectado a pagos.js) -->
+        <section class="pagos-pagina" id="checkout-seccion">
+            <div class="checkout-layout pagos-card">
+
+                <div class="checkout-columna">
+                    <form id="form-checkout" onsubmit="procesarPedido(event)">
+
+                        <!-- PASO 1: DATOS DE ENVÍO Y MODALIDAD DE ENTREGA -->
+                        <h3 class="seccion-checkout-titulo">1. Datos de Entrega y Contacto</h3>
+
+                        <div class="campo-grupo">
+                            <div class="campo">
+                                <label for="chk-nombre">Nombre completo *</label>
+                                <input type="text" id="chk-nombre" required placeholder="Ej. Juan Pérez">
+                            </div>
+                            <div class="campo">
+                                <label for="chk-telefono">Celular / WhatsApp *</label>
+                                <input type="tel" id="chk-telefono" required placeholder="Ej. 987 654 321">
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <div class="campo">
+                                <label for="chk-correo">Correo electrónico *</label>
+                                <input type="email" id="chk-correo" required placeholder="correo@ejemplo.com">
+                            </div>
+                            <div class="campo">
+                                <label for="chk-entrega">Modalidad de entrega *</label>
+                                <select id="chk-entrega" onchange="cambiarTipoEntrega()">
+                                    <option value="lima">Delivery Lima Metropolitana (S/ 10 · Gratis desde S/ 150)</option>
+                                    <option value="provincia">Envío a Provincia (S/ 18)</option>
+                                    <option value="recojo">Recojo en Showroom Miraflores (Gratis)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo" id="bloque-direccion-envio">
+                            <div class="campo">
+                                <label for="chk-ciudad">Ciudad / Distrito *</label>
+                                <input type="text" id="chk-ciudad" required placeholder="Ej. Miraflores, Lima">
+                            </div>
+                            <div class="campo">
+                                <label for="chk-direccion">Dirección exacta *</label>
+                                <input type="text" id="chk-direccion" required placeholder="Av. / Calle, Nro, Referencia">
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label for="chk-notas">Indicaciones adicionales (Opcional)</label>
+                            <input type="text" id="chk-notas" placeholder="Ej. Tocar timbre 201, entregar por la tarde">
+                        </div>
+
+                        <!-- PASO 2: MEDIO DE PAGO -->
+                        <h3 class="seccion-checkout-titulo" style="margin-top: 26px;">2. Medio de Pago</h3>
+
+                        <div class="metodos-pago-grid">
+                            <label class="metodo-opcion active" onclick="seleccionarMetodo('yape')">
+                                <input type="radio" name="metodo_pago" value="yape" checked>
+                                <div class="metodo-info">
+                                    <span class="metodo-icono">📱</span>
+                                    <strong>Yape / Plin</strong>
+                                    <small>QR y pago instantáneo</small>
+                                </div>
+                            </label>
+
+                            <label class="metodo-opcion" onclick="seleccionarMetodo('tarjeta')">
+                                <input type="radio" name="metodo_pago" value="tarjeta">
+                                <div class="metodo-info">
+                                    <span class="metodo-icono">💳</span>
+                                    <strong>Tarjeta Débito / Crédito</strong>
+                                    <small>Visa, Mastercard, Amex</small>
+                                </div>
+                            </label>
+
+                            <label class="metodo-opcion" onclick="seleccionarMetodo('transferencia')">
+                                <input type="radio" name="metodo_pago" value="transferencia">
+                                <div class="metodo-info">
+                                    <span class="metodo-icono">🏛️</span>
+                                    <strong>Transferencia Bancaria</strong>
+                                    <small>BCP · Interbank · CCI</small>
+                                </div>
+                            </label>
+
+                            <label class="metodo-opcion" onclick="seleccionarMetodo('contraentrega')">
+                                <input type="radio" name="metodo_pago" value="contraentrega">
+                                <div class="metodo-info">
+                                    <span class="metodo-icono">💵</span>
+                                    <strong>Contra Entrega</strong>
+                                    <small>Efectivo o POS al recibir</small>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- PANELES DE PAGO EN HTML PURO -->
+                        <div class="detalle-metodo-box">
+
+                            <!-- A) YAPE / PLIN CON QR, BOTÓN COPIAR Y COMPROBANTE -->
+                            <div class="panel-pago-metodo" id="panel-pago-yape">
+                                <div class="pago-instruccion">
+                                    <div class="qr-box">
+                                        <a href="qr-yape.jpg" target="_blank" title="Clic para agrandar el QR">
+                                            <img src="qr-yape.jpg" alt="Código QR oficial Yape - Diego Alonso Sarria Alarcón" class="qr-img-real">
+                                        </a>
+                                        <span class="qr-etiqueta">Escanea con Yape / Plin</span>
+                                    </div>
+
+                                    <div class="pago-datos">
+                                        <p class="pago-detalle-titulo">Paga con Yape o Plin</p>
+                                        <div class="dato-destacado">
+                                            <span class="numero-yape">994 290 169</span>
+                                            <button type="button" class="btn-copiar" onclick="copiarTexto('994290169', 'Número Yape/Plin')">Copiar</button>
+                                        </div>
+                                        <p class="titular-pago">Titular: <strong>Diego Alonso Sarria Alarcón</strong> (Imperium Threads)</p>
+                                    </div>
+                                </div>
+
+                                <div class="campo-grupo" style="margin-top: 16px;">
+                                    <div class="campo">
+                                        <label for="yape-operacion">N° de operación (6 a 10 dígitos) *</label>
+                                        <input type="text" id="yape-operacion" data-req="true" required inputmode="numeric" maxlength="10" placeholder="Ej. 849201">
+                                    </div>
+                                    <div class="campo">
+                                        <label for="yape-comprobante">Adjuntar captura (Opcional)</label>
+                                        <input type="file" id="yape-comprobante" accept="image/*" onchange="previsualizarComprobante(this, 'preview-yape')">
+                                    </div>
+                                </div>
+                                <div id="preview-yape" class="comprobante-preview" style="display:none;"></div>
+                            </div>
+
+                            <!-- B) TARJETA DE DÉBITO / CRÉDITO CON AUTOFORMATEO Y DETECCIÓN DE MARCA -->
+                            <div class="panel-pago-metodo" id="panel-pago-tarjeta" style="display:none;">
+                                <div class="tarjeta-header-row">
+                                    <p class="pago-detalle-titulo" style="margin:0;">💳 Pago con Tarjeta</p>
+                                    <span id="badge-marca-tarjeta" class="marca-tarjeta-badge">VISA / MC / AMEX</span>
+                                </div>
+                                <p class="pago-detalle-texto">Conexión cifrada SSL. Ingresa los datos de tu tarjeta de débito o crédito.</p>
+
+                                <div class="campo">
+                                    <label for="pago-titular-tarjeta">Nombre del titular *</label>
+                                    <input type="text" id="pago-titular-tarjeta" data-req="true" placeholder="Como figura en la tarjeta">
+                                </div>
+
+                                <div class="campo" style="margin-top: 12px;">
+                                    <label for="pago-numero-tarjeta">Número de tarjeta *</label>
+                                    <input type="text" id="pago-numero-tarjeta" data-req="true" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="0000 0000 0000 0000" oninput="formatearNumeroTarjeta(this)">
+                                </div>
+
+                                <div class="campo-grupo" style="margin-top: 12px;">
+                                    <div class="campo">
+                                        <label for="pago-caducidad">Vencimiento (MM/AA) *</label>
+                                        <input type="text" id="pago-caducidad" data-req="true" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/AA" oninput="formatearCaducidad(this)">
+                                    </div>
+                                    <div class="campo">
+                                        <label for="pago-cvv">Código de seguridad (CVV) *</label>
+                                        <input type="password" id="pago-cvv" data-req="true" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="•••">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- C) TRANSFERENCIA BANCARIA CON CUENTA, CCI Y BOTONES COPIAR -->
+                            <div class="panel-pago-metodo" id="panel-pago-transferencia" style="display:none;">
+                                <p class="pago-detalle-titulo">🏛️ Datos para Transferencia Bancaria</p>
+                                <div class="cuenta-card" style="margin-bottom: 14px;">
+                                    <h4>Banco de Crédito del Perú (BCP) — Soles</h4>
+                                    <div class="cuenta-copiar-fila">
+                                        <span>N° Cuenta: <strong>191-94827103-0-12</strong></span>
+                                        <button type="button" class="btn-copiar" onclick="copiarTexto('191-94827103-0-12', 'Cuenta BCP')">Copiar</button>
+                                    </div>
+                                    <div class="cuenta-copiar-fila">
+                                        <span>CCI: <strong>002-191-009482710301-24</strong></span>
+                                        <button type="button" class="btn-copiar" onclick="copiarTexto('002-191-009482710301-24', 'CCI')">Copiar</button>
+                                    </div>
+                                    <p style="margin-top:6px;">Titular: <strong>IMPERIUM THREADS SAC</strong></p>
+                                </div>
+
+                                <div class="campo-grupo">
+                                    <div class="campo">
+                                        <label for="transferencia-banco">Banco de origen *</label>
+                                        <select id="transferencia-banco" data-req="true">
+                                            <option value="">Selecciona tu banco</option>
+                                            <option value="BCP">BCP</option>
+                                            <option value="Interbank">Interbank</option>
+                                            <option value="BBVA">BBVA</option>
+                                            <option value="Scotiabank">Scotiabank</option>
+                                            <option value="BanBif">BanBif</option>
+                                            <option value="Otro">Otro</option>
+                                        </select>
+                                    </div>
+                                    <div class="campo">
+                                        <label for="transferencia-titular">Titular que transfirió *</label>
+                                        <input type="text" id="transferencia-titular" data-req="true" placeholder="Nombre completo">
+                                    </div>
+                                </div>
+
+                                <div class="campo-grupo" style="margin-top: 12px;">
+                                    <div class="campo">
+                                        <label for="transferencia-operacion">N° de operación *</label>
+                                        <input type="text" id="transferencia-operacion" data-req="true" inputmode="numeric" placeholder="Ej. 10492819">
+                                    </div>
+                                    <div class="campo">
+                                        <label for="transferencia-fecha">Fecha de transferencia *</label>
+                                        <input type="date" id="transferencia-fecha" data-req="true">
+                                    </div>
+                                </div>
+
+                                <div class="campo" style="margin-top: 12px;">
+                                    <label for="transferencia-comprobante">Adjuntar constancia (Opcional)</label>
+                                    <input type="file" id="transferencia-comprobante" accept="image/*" onchange="previsualizarComprobante(this, 'preview-transf')">
+                                </div>
+                                <div id="preview-transf" class="comprobante-preview" style="display:none;"></div>
+                            </div>
+
+                            <!-- D) PAGO CONTRA ENTREGA -->
+                            <div class="panel-pago-metodo" id="panel-pago-contraentrega" style="display:none;">
+                                <p class="pago-detalle-titulo">💵 Pago Contra Entrega (Lima y Callao)</p>
+                                <p class="pago-detalle-texto" style="margin-bottom:0;">
+                                    Pagas en efectivo, Yape o tarjeta (POS inalámbrico) directamente al motorizado al momento de recibir tus prendas.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="checkout-botones-finales">
+                            <button type="submit" id="btn-confirmar-pago" class="btn btn-confirmar-pago">
+                                CONFIRMAR PEDIDO Y PAGAR ➔
+                            </button>
+                            <button type="button" class="btn btn-wsp-checkout" onclick="enviarPedidoPorWhatsApp()">
+                                <span class="wsp-icon">💬</span> COORDINAR PEDIDO POR WHATSAPP
+                            </button>
+                            <a href="carrito.html" class="btn btn-dark btn-seguir-comprando">
+                                ← VOLVER AL CARRITO
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- COLUMNA DERECHA: RESUMEN DEL PEDIDO Y CUPÓN OPCIONAL -->
+                <aside class="checkout-resumen-columna">
+                    <h3>Resumen del Pedido</h3>
+                    <div id="checkout-items-resumen" class="checkout-items-lista"></div>
+
+                    <!-- Cupón opcional antes de pagar -->
+                    <div class="cupon-opcional-bloque">
+                        <label for="input-cupon-pago" class="cupon-opcional-label">¿Tienes un cupón de descuento? (Opcional)</label>
+                        <div class="carrito-cupon-box" style="margin-bottom:6px;">
+                            <input type="text" id="input-cupon-pago" placeholder="NUEVO10, URBANO15, VIP20">
+                            <button type="button" class="btn-cupon" onclick="aplicarCupon('input-cupon-pago')">Aplicar</button>
+                        </div>
+                        <button type="button" id="btn-quitar-cupon-pago" class="btn-link" style="display:none;" onclick="quitarCupon()">Quitar cupón</button>
+                    </div>
+
+                    <div class="checkout-totales-box">
+                        <div class="linea-resumen">
+                            <span>Subtotal:</span>
+                            <strong id="chk-subtotal">S/ 0.00</strong>
+                        </div>
+                        <div class="linea-resumen" id="chk-descuento-row" style="display:none">
+                            <span>Descuento (<span id="chk-cupon-codigo"></span>):</span>
+                            <strong id="chk-descuento" class="texto-verde">- S/ 0.00</strong>
+                        </div>
+                        <div class="linea-resumen">
+                            <span>Costo de Envío:</span>
+                            <strong id="chk-envio" class="texto-verde">S/ 10.00</strong>
+                        </div>
+                        <div class="linea-resumen linea-total">
+                            <span>Total a Pagar:</span>
+                            <strong id="chk-total" class="texto-morado">S/ 0.00</strong>
+                        </div>
+                    </div>
+                    <div class="garantias-box">
+                        <div>🔒 Compra protegida y envío asegurado</div>
+                        <div>🔄 Cambios y devoluciones hasta 15 días</div>
+                        <div>🚀 Despacho en 24 a 48 horas hábiles</div>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: TICKET DE COMPRA (se muestra al confirmar el pedido en pagos.js) -->
+        <section class="ticket-pagina" id="ticket-seccion" style="display:none;">
+            <div class="ticket-card-contenedor">
+                <div class="exito-icono-animado">✓</div>
+                <span class="etiqueta">¡PEDIDO CONFIRMADO!</span>
+                <h2>¡Gracias por tu compra!</h2>
+                <p>Tu pedido quedó registrado en tu historial y fue enviado a nuestro equipo de despacho.</p>
+
+                <div class="ticket-compra" id="ticket-imprimible">
+                    <div class="ticket-header">
+                        <h3>IMPERIUM THREADS</h3>
+                        <p>Urban Muse Collection</p>
+                        <div class="ticket-orden" id="tkt-numero-orden">ORDEN #IT-000000</div>
+                        <small id="tkt-fecha">Fecha: --/--/----</small>
+                    </div>
+                    <div class="ticket-cliente">
+                        <p><strong>Cliente:</strong> <span id="tkt-cliente">-</span></p>
+                        <p><strong>Teléfono:</strong> <span id="tkt-telefono">-</span></p>
+                        <p><strong>Entrega:</strong> <span id="tkt-direccion">-</span></p>
+                        <p><strong>Método de Pago:</strong> <span id="tkt-metodo">-</span></p>
+                    </div>
+                    <div class="ticket-productos" id="tkt-productos"></div>
+                    <div class="ticket-total">
+                        <span>TOTAL PAGADO:</span>
+                        <strong id="tkt-total">S/ 0.00</strong>
+                    </div>
+                </div>
+
+                <div class="exito-acciones">
+                    <button type="button" class="btn btn-wsp" onclick="enviarPedidoPorWhatsApp(true)">
+                        💬 Enviar Comprobante por WhatsApp
+                    </button>
+                    <button type="button" class="btn btn-dark" onclick="window.print()">
+                        🖨️ Imprimir Ticket / Guardar PDF
+                    </button>
+                    <a href="cuenta.html" class="btn btn-light">
+                        Ver Mi Historial de Pedidos
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h2>IMPERIUM THREADS</h2>
+                <p>Urban Muse Collection - Tu estilo, tu esencia, tu imperio.</p>
+            </div>
+
+            <div>
+                <h3>Explora</h3>
+                <a href="index.html">Inicio</a>
+                <a href="index2.html">Catálogo</a>
+                <a href="index3.html">Contacto</a>
+            </div>
+
+            <div>
+                <h3>Contáctanos</h3>
+                <p>sr.evil26@gmail.com</p>
+                <p>WhatsApp: +51 994 290 169</p>
+                <p>Lima, Perú</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Imperium Threads. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- ================================================================
+         SCRIPTS VINCULADOS A PAGOS.HTML (SEPARADOS POR CATEGORÍA)
+         1. script.js   -> Configuración general, localStorage y avisos toast
+         2. usuarios.js -> Estado de sesión y autocompletado del cliente
+         3. cupones.js  -> Validación de 3 categorías y bloqueo de 1 solo uso
+         4. carrito.js  -> Lectura del carrito y cálculo de totales/envío
+         5. pagos.js    -> Medios de pago, validación Luhn, envío al correo y ticket
+         ================================================================ -->
+    <script src="script.js"></script>
+    <script src="usuarios.js"></script>
+    <script src="cupones.js"></script>
+    <script src="carrito.js"></script>
+    <script src="pagos.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperium Threads | Mi Cuenta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Imperium Threads Logo" class="logo-img">
+            <span>IMPERIUM THREADS</span>
+        </a>
+
+        <div class="header-acciones">
+            <nav class="nav-menu">
+                <a href="index.html">Inicio</a>
+                <a href="index2.html">Catálogo</a>
+                <a href="index3.html">Contacto</a>
+            </nav>
+
+            <!-- Botón de acceso de usuario activo en cuenta.html -->
+            <button class="btn-user-nav active" id="btn-usuario-nav" onclick="abrirModalUsuario()" title="Mi cuenta">
+                👤 <span id="nav-usuario-texto">Ingresar</span>
+            </button>
+
+            <!-- Botón del carrito: abre carrito.html -->
+            <button class="btn-cart-nav" onclick="abrirCarrito()" title="Ver Carrito de Compras">
+                🛒 <span>Carrito</span>
+                <span class="cart-badge-count" style="display:none">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- PORTADA COMPACTA -->
+        <section class="contacto-portada contacto-portada-compacta">
+            <span class="etiqueta">CUENTA IMPERIUM</span>
+            <h1 id="usuario-modal-titulo">Acceso de Cliente</h1>
+            <p>Inicia sesión o crea tu cuenta para acceder al cupón exclusivo <strong>VIP20</strong> (20% OFF).</p>
+        </section>
+
+        <!-- CONTENIDO PRINCIPAL DE CUENTA (conectado a usuarios.js) -->
+        <section class="cuenta-pagina">
+            <div class="cuenta-card">
+
+                <!-- VISTA 1: INICIAR SESIÓN Y REGISTRARSE (cuando no hay sesión activa) -->
+                <div id="usuario-auth-vista">
+                    <div class="usuario-tabs">
+                        <button type="button" class="usuario-tab-btn activo" id="tab-btn-login" onclick="cambiarTabUsuario('login')">Iniciar Sesión</button>
+                        <button type="button" class="usuario-tab-btn" id="tab-btn-registro" onclick="cambiarTabUsuario('registro')">Registrarse</button>
+                    </div>
+
+                    <!-- Formulario de inicio de sesión -> iniciarSesionUsuario() en usuarios.js -->
+                    <form id="form-login" class="formulario" onsubmit="iniciarSesionUsuario(event)">
+                        <div class="campo">
+                            <label for="login-usuario">Usuario o correo *</label>
+                            <input type="text" id="login-usuario" placeholder="Ej. ana o ana@correo.com" required>
+                        </div>
+                        <div class="campo">
+                            <label for="login-clave">Contraseña *</label>
+                            <input type="password" id="login-clave" placeholder="Ingresa tu contraseña" required>
+                        </div>
+                        <p id="login-mensaje" class="usuario-form-msg"></p>
+                        <button type="submit" class="btn btn-confirmar-pago">INGRESAR A MI CUENTA</button>
+
+                        <!-- Demostración clásica con prompt() y bucle while en usuarios.js -->
+                        <button type="button" class="btn-prompt-clasico" onclick="ingresarConPrompt()">🔑 Ingreso rápido (modo prompt / while)</button>
+
+                        <div class="usuario-demo-hint">
+                            <strong>Cuentas de prueba:</strong><br>
+                            Usuario: <code>ana</code> | Clave: <code>1234</code><br>
+                            Usuario: <code>carlos</code> | Clave: <code>abcd</code>
+                        </div>
+                    </form>
+
+                    <!-- Formulario de registro -> registrarUsuario() en usuarios.js -->
+                    <form id="form-registro" class="formulario" style="display:none;" onsubmit="registrarUsuario(event)">
+                        <div class="campo">
+                            <label for="reg-nombre">Nombre completo *</label>
+                            <input type="text" id="reg-nombre" placeholder="Ej. Lucía Torres" required>
+                        </div>
+                        <div class="campo-grupo">
+                            <div class="campo">
+                                <label for="reg-usuario">Nombre de usuario *</label>
+                                <input type="text" id="reg-usuario" placeholder="Ej. lucia26" required>
+                            </div>
+                            <div class="campo">
+                                <label for="reg-correo">Correo electrónico *</label>
+                                <input type="email" id="reg-correo" placeholder="lucia@correo.com" required>
+                            </div>
+                        </div>
+                        <div class="campo-grupo">
+                            <div class="campo">
+                                <label for="reg-clave">Contraseña *</label>
+                                <input type="password" id="reg-clave" placeholder="Mín. 4 caracteres" required>
+                            </div>
+                            <div class="campo">
+                                <label for="reg-clave2">Confirmar contraseña *</label>
+                                <input type="password" id="reg-clave2" placeholder="Repite tu contraseña" required>
+                            </div>
+                        </div>
+                        <p id="registro-mensaje" class="usuario-form-msg"></p>
+                        <button type="submit" class="btn btn-confirmar-pago">CREAR CUENTA Y GUARDAR</button>
+                    </form>
+                </div>
+
+                <!-- VISTA 2: PERFIL DE CLIENTE (cuando ya inició sesión) -->
+                <div id="usuario-perfil-vista" class="usuario-perfil-card" style="display:none;">
+                    <div class="usuario-avatar-circulo">👤</div>
+                    <h3 id="perfil-saludo">¡Hola, Cliente!</h3>
+                    <p id="perfil-usuario-info" style="color: var(--gris); font-size: 13px;"></p>
+                    <div id="perfil-cupon-bienvenida" class="usuario-vip-box" style="display:none;"></div>
+                    <div class="usuario-vip-box">
+                        🎉 Como usuario registrado tienes acceso al cupón de categoría VIP: <strong>VIP20</strong> (20% OFF en compras desde S/ 150, válido 1 sola vez).
+                    </div>
+
+                    <!-- Historial de pedidos realizados (llenado por app.js) -->
+                    <div class="historial-pedidos-box">
+                        <h4>Mis Pedidos Recientes</h4>
+                        <div id="perfil-historial-pedidos"></div>
+                    </div>
+
+                    <div class="cuenta-perfil-acciones">
+                        <a href="index2.html" class="btn">IR AL CATÁLOGO</a>
+                        <a href="carrito.html" class="btn btn-dark">VER MI CARRITO</a>
+                        <button type="button" class="btn btn-cerrar-sesion" onclick="cerrarSesionUsuario()">CERRAR SESIÓN</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h2>IMPERIUM THREADS</h2>
+                <p>Urban Muse Collection - Tu estilo, tu esencia, tu imperio.</p>
+            </div>
+
+            <div>
+                <h3>Explora</h3>
+                <a href="index.html">Inicio</a>
+                <a href="index2.html">Catálogo</a>
+                <a href="index3.html">Contacto</a>
+            </div>
+
+            <div>
+                <h3>Contáctanos</h3>
+                <p>sr.evil26@gmail.com</p>
+                <p>WhatsApp: +51 994 290 169</p>
+                <p>Lima, Perú</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Imperium Threads. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- ================================================================
+         SCRIPTS VINCULADOS A CUENTA.HTML (SEPARADOS POR CATEGORÍA)
+         1. script.js   -> Configuración general, localStorage y avisos toast
+         2. cupones.js  -> Genera cupón gratis de Bienvenida al registrarse
+         3. usuarios.js -> Login, registro, perfil e historial de pedidos
+         4. carrito.js  -> Contador de prendas del carrito en el encabezado
+         ================================================================ -->
+    <script src="script.js"></script>
+    <script src="cupones.js"></script>
+    <script src="usuarios.js"></script>
+    <script src="carrito.js"></script>
+</body>
+</html>

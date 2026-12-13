@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperium Threads | Moda Urbana y Exclusiva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Imperium Threads Logo" class="logo-img">
+            <span>IMPERIUM THREADS</span>
+        </a>
+
+        <div class="header-acciones">
+            <nav class="nav-menu">
+                <a href="index.html" class="active">Inicio</a>
+                <a href="index2.html">Catálogo</a>
+                <a href="index3.html">Contacto</a>
+            </nav>
+
+            <!-- Botón de acceso de usuario: abre el modal de Login/Registro en usuarios.js -->
+            <button class="btn-user-nav" id="btn-usuario-nav" onclick="abrirModalUsuario()" title="Iniciar sesión o registrarse">
+                👤 <span id="nav-usuario-texto">Ingresar</span>
+            </button>
+
+            <!-- Botón del carrito: abre el panel lateral en carrito.js -->
+            <button class="btn-cart-nav" onclick="abrirCarrito()" title="Ver Carrito de Compras">
+                🛒 <span>Carrito</span>
+                <span class="cart-badge-count" style="display:none">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- PORTADA -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="etiqueta">NUEVA TEMPORADA 2026</span>
+
+                <h1>Viste tu esencia.<br>
+                    <span>Marca tu imperio.</span>
+                </h1>
+
+                <p>
+                    Descubre prendas exclusivas de streetwear y alta costura urbana.
+                    En Imperium Threads encontrarás las últimas tendencias para crear
+                    outfits únicos y expresar la verdadera fuerza de tu estilo.
+                </p>
+
+                <a href="index2.html" class="btn">
+                    DESCUBRIR COLECCIÓN →
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000"
+                     alt="Colección de moda urbana Imperium Threads">
+            </div>
+        </section>
+
+        <!-- NOSOTROS -->
+        <section class="nosotros" id="nosotros">
+            <div class="nosotros-image">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+                     alt="Interior de boutique de moda">
+            </div>
+
+            <div class="nosotros-content">
+                <span class="etiqueta">CONOCE NUESTRA MARCA</span>
+
+                <h2>Más que moda,<br>un imperio de expresión.</h2>
+
+                <p>
+                    En Imperium Threads creemos que cada persona tiene
+                    una esencia inconfundible y que la moda es el escudo
+                    con el que conquistas cada día.
+                </p>
+
+                <p>
+                    Fusionamos la elegancia atemporal con el dinamismo urbano,
+                    garantizando telas de alta calidad, comodidad insuperable y
+                    diseños vanguardistas hechos para trascender.
+                </p>
+
+                <a href="index2.html" class="btn btn-dark">
+                    CONOCE NUESTRA COLECCIÓN
+                </a>
+            </div>
+        </section>
+
+        <!-- CARRUSEL DE IMÁGENES -->
+        <section class="galeria">
+            <div class="section-heading">
+                <span class="etiqueta">INSPÍRATE</span>
+                <h2>Encuentra tu propio estilo</h2>
+                <p>La moda cambia, tu imperio permanece.</p>
+            </div>
+
+            <div class="carrusel">
+                <button class="flecha flecha-izquierda"
+                        onclick="moverCarrusel('galeria-slider', -1)"
+                        aria-label="Anterior">
+                    &#10094;
+                </button>
+
+                <div class="galeria-slider" id="galeria-slider">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
+                         alt="Inspiración de moda 1">
+
+                    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700"
+                         alt="Inspiración de moda 2">
+
+                    <img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=700"
+                         alt="Inspiración de moda 3">
+
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700"
+                         alt="Inspiración de moda 4">
+                </div>
+
+                <button class="flecha flecha-derecha"
+                        onclick="moverCarrusel('galeria-slider', 1)"
+                        aria-label="Siguiente">
+                    &#10095;
+                </button>
+            </div>
+        </section>
+
+        <!-- INVITACIÓN AL CATÁLOGO -->
+        <section class="banner">
+            <span>IMPERIUM THREADS COLLECTION</span>
+            <h2>Tu próximo outfit favorito te espera.</h2>
+            <a href="index2.html" class="btn btn-light">
+                VER CATÁLOGO Y COMPRAR
+            </a>
+        </section>
+
+    </main>
+
+        <!-- SUSCRIPCIÓN Y DESCUENTO -->
+        <section class="suscripcion">
+            <div class="suscripcion-contenido">
+                <span class="etiqueta">BENEFICIO EXCLUSIVO</span>
+
+                <h2>Obtén <span>10% OFF</span></h2>
+
+                <p>
+                    Suscríbete y recibe un código para tu primera compra
+                    en nuestra página web y entérate de nuestras novedades.
+                </p>
+
+                <form id="form-suscripcion">
+                    <input
+                        type="email"
+                        id="correo-suscripcion"
+                        placeholder="Ingresa tu correo electrónico"
+                        required
+                    >
+
+                    <button type="submit">SUSCRIBIRME</button>
+                </form>
+
+                <div id="mensaje-suscripcion"></div>
+
+                <small>* Descuento válido para tu primera compra.</small>
+            </div>
+        </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h2>IMPERIUM THREADS</h2>
+                <p>Urban Muse Collection - Tu estilo, tu esencia, tu imperio.</p>
+            </div>
+
+            <div>
+                <h3>Explora</h3>
+                <a href="index.html">Inicio</a>
+                <a href="index2.html">Catálogo</a>
+                <a href="index3.html">Contacto</a>
+            </div>
+
+            <div>
+                <h3>Contáctanos</h3>
+                <p>sr.evil26@gmail.com</p>
+                <p>WhatsApp: +51 994 290 169</p>
+                <p>Lima, Perú</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Imperium Threads. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- ================================================================
+         SCRIPTS VINCULADOS A INDEX.HTML (INICIO)
+         1. script.js      -> Configuración general, carrusel y avisos toast
+         2. cupones.js     -> Genera cupón gratis de Bienvenida (1 solo uso)
+         3. usuarios.js    -> Botón "Ingresar / Hola, [Nombre]" hacia cuenta.html
+         4. carrito.js     -> Contador del carrito hacia carrito.html
+         5. suscripcion.js -> Formulario de suscripción 10% OFF
+         ================================================================ -->
+    <script src="script.js"></script>
+    <script src="cupones.js"></script>
+    <script src="usuarios.js"></script>
+    <script src="carrito.js"></script>
+    <script src="suscripcion.js"></script>
+</body>
+</html>

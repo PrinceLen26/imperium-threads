@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperium Threads | Catálogo Oficial y Compras</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Imperium Threads Logo" class="logo-img">
+            <span>IMPERIUM THREADS</span>
+        </a>
+
+        <div class="header-acciones">
+            <nav class="nav-menu">
+                <a href="index.html">Inicio</a>
+                <a href="index2.html" class="active">Catálogo</a>
+                <a href="index3.html">Contacto</a>
+            </nav>
+
+            <!-- Botón de acceso de usuario: abre el modal de Login/Registro en usuarios.js -->
+            <button class="btn-user-nav" id="btn-usuario-nav" onclick="abrirModalUsuario()" title="Iniciar sesión o registrarse">
+                👤 <span id="nav-usuario-texto">Ingresar</span>
+            </button>
+
+            <!-- Botón del carrito: abre carrito.html -->
+            <button class="btn-cart-nav" onclick="abrirCarrito()" title="Ver Carrito de Compras">
+                🛒 <span>Carrito</span>
+                <span class="cart-badge-count" style="display:none">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+        <section class="catalogo-portada">
+            <span class="etiqueta">IMPERIUM THREADS COLLECTION 2026</span>
+            <h1>Descubre Tu Estilo Exclusivo</h1>
+            <p>Elige tu prenda, filtra por Hombre o Mujer, selecciona tu talla y paga de forma rápida y segura.</p>
+        </section>
+
+        <!-- FILTROS POR GÉNERO, NOMBRE Y PRECIO (filtros.js) -->
+        <section class="catalogo-filtros">
+            <!-- Selector de categoría Hombre / Mujer -->
+            <div class="genero-tabs" role="tablist" aria-label="Filtrar por género">
+                <button type="button" class="genero-tab activo" data-genero="todos" onclick="seleccionarGenero('todos', this)">Todos</button>
+                <button type="button" class="genero-tab" data-genero="hombre" onclick="seleccionarGenero('hombre', this)">Hombre</button>
+                <button type="button" class="genero-tab" data-genero="mujer" onclick="seleccionarGenero('mujer', this)">Mujer</button>
+            </div>
+
+            <div class="filtros-barra">
+                <!-- Busca por nombre en tiempo real al escribir -->
+                <input type="text" id="filtro-nombre" placeholder="Buscar prenda (ej. Polo, Casaca, Jean)..." oninput="filtrarCatalogo()">
+                <!-- Filtra por precio máximo en soles -->
+                <input type="number" id="filtro-precio" placeholder="Precio máximo (S/)" min="1" step="1" oninput="filtrarCatalogo()">
+                <button type="button" class="btn-filtro" onclick="filtrarCatalogo()">Filtrar</button>
+                <button type="button" class="btn-filtro btn-filtro-sec" onclick="limpiarFiltrosCatalogo()">Ver todo</button>
+            </div>
+
+            <!-- Texto que muestra cuántas prendas están visibles -->
+            <p id="filtro-resultado" class="filtro-resultado"></p>
+        </section>
+
+        <!-- CATEGORÍA: POLOS -->
+        <section class="categoria">
+            <div class="categoria-header">
+                <div>
+                    <span class="etiqueta">01 / COLECCIÓN</span>
+                    <h2>Polos Streetwear</h2>
+                    <p>Básicos y diseños de autor confeccionados en 100% algodón peruano.</p>
+                </div>
+
+                <div class="controles">
+                    <button onclick="desplazar('polos', -1)" aria-label="Anterior">&#10094;</button>
+                    <button onclick="desplazar('polos', 1)" aria-label="Siguiente">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="productos-slider" id="polos">
+
+                <!-- POLOS HOMBRE -->
+                <article class="producto-card" data-id="polo-h1" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&auto=format&fit=crop" alt="Polo básico blanco hombre">
+                    <div class="producto-info">
+                        <h3>Polo Básico Blanco</h3>
+                        <p>Casual y versátil</p>
+                        <span>S/ 49.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-m1" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1610948199252-995d1f449363?w=600&auto=format&fit=crop" alt="Polo negro streetwear mujer">
+                    <div class="producto-info">
+                        <h3>Polo Black Muse</h3>
+                        <p>Estilo minimalista urbano</p>
+                        <span>S/ 54.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-h2" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1502389614483-e475fc34407e?w=600&auto=format&fit=crop" alt="Polo negro hombre">
+                    <div class="producto-info">
+                        <h3>Polo Black Edition</h3>
+                        <p>Minimalismo y personalidad</p>
+                        <span>S/ 59.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-m2" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1610142991820-e02266a4a9f0?w=600&auto=format&fit=crop" alt="Polo blanco clásico mujer">
+                    <div class="producto-info">
+                        <h3>Polo Essential Blanco</h3>
+                        <p>Algodón suave corte relajado</p>
+                        <span>S/ 52.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-h3" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1605949405965-d49ada3f9189?w=600&auto=format&fit=crop" alt="Polo amarillo streetwear hombre">
+                    <div class="producto-info">
+                        <h3>Polo Sun Street</h3>
+                        <p>Color vibrante y corte urbano</p>
+                        <span>S/ 62.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-m3" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1527280916202-fa1f7c499a7c?w=600&auto=format&fit=crop" alt="Polo cuello V negro mujer">
+                    <div class="producto-info">
+                        <h3>Polo Cuello V Noir</h3>
+                        <p>Fresco y fácil de combinar</p>
+                        <span>S/ 56.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-h4" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1553859943-a02c5418b798?w=600&auto=format&fit=crop" alt="Polo classic fit hombre">
+                    <div class="producto-info">
+                        <h3>Polo Classic Fit</h3>
+                        <p>Básico imprescindible de algodón</p>
+                        <span>S/ 55.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-m4" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1532296075534-cc428d395281?w=600&auto=format&fit=crop" alt="Polo amarillo casual mujer">
+                    <div class="producto-info">
+                        <h3>Polo Casual Mostaza</h3>
+                        <p>Toque juvenil y moderno</p>
+                        <span>S/ 59.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-h5" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?w=600&auto=format&fit=crop" alt="Polo urban negro hombre">
+                    <div class="producto-info">
+                        <h3>Polo Street Shadow</h3>
+                        <p>Diseño urbano de alto gramaje</p>
+                        <span>S/ 64.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-m5" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1623256786459-8ae5e1a31c77?w=600&auto=format&fit=crop" alt="Polo blanco verano mujer">
+                    <div class="producto-info">
+                        <h3>Polo Soft Minimal</h3>
+                        <p>Caída ligera para cada día</p>
+                        <span>S/ 58.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-h6" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1572708609354-e4b4bdfe5a93?w=600&auto=format&fit=crop" alt="Polo boxy blanco hombre">
+                    <div class="producto-info">
+                        <h3>Polo Boxy Fit</h3>
+                        <p>Comodidad y estilo limpio</p>
+                        <span>S/ 67.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-m6" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1567291435624-cf93c299221a?w=600&auto=format&fit=crop" alt="Polo bicolor mujer">
+                    <div class="producto-info">
+                        <h3>Polo Bicolor Urban</h3>
+                        <p>Diseño creativo y tendencia</p>
+                        <span>S/ 61.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-h7" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1592994238317-fcf75c5466fd?w=600&auto=format&fit=crop" alt="Polo heavyweight hombre">
+                    <div class="producto-info">
+                        <h3>Polo Heavyweight</h3>
+                        <p>Algodón pima corte estructurado</p>
+                        <span>S/ 69.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-m7" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1624292001525-434c37ccecc0?w=600&auto=format&fit=crop" alt="Polo oversize blanco mujer">
+                    <div class="producto-info">
+                        <h3>Polo Urban Oversize</h3>
+                        <p>Look relajado y contemporáneo</p>
+                        <span>S/ 64.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polo-m8" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1622445275992-e7efb32d2257?w=600&auto=format&fit=crop" alt="Polo blanco elegante mujer">
+                    <div class="producto-info">
+                        <h3>Polo Studio Edition</h3>
+                        <p>Elegancia casual de temporada</p>
+                        <span>S/ 66.90</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATEGORÍA: PANTALONES -->
+        <section class="categoria">
+            <div class="categoria-header">
+                <div>
+                    <span class="etiqueta">02 / COLECCIÓN</span>
+                    <h2>Pantalones y Jeans</h2>
+                    <p>Cortes modernos que combinan resistencia, ajuste perfecto y elegancia.</p>
+                </div>
+
+                <div class="controles">
+                    <button onclick="desplazar('pantalones', -1)" aria-label="Anterior">&#10094;</button>
+                    <button onclick="desplazar('pantalones', 1)" aria-label="Siguiente">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="productos-slider" id="pantalones">
+
+                <article class="producto-card" data-id="pant-h1" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1555689502-c4b22d76c56f?w=600&auto=format&fit=crop" alt="Jean azul clásico hombre">
+                    <div class="producto-info">
+                        <h3>Jean Clásico Azul</h3>
+                        <p>Denim resistente de corte recto</p>
+                        <span>S/ 89.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-m1" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&auto=format&fit=crop" alt="Jean parches urbano mujer">
+                    <div class="producto-info">
+                        <h3>Jean Streetwear</h3>
+                        <p>Denim azul de tendencia urbana</p>
+                        <span>S/ 99.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-h2" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1674075872359-a174bc7ed420?w=600&auto=format&fit=crop" alt="Jean urbano hombre">
+                    <div class="producto-info">
+                        <h3>Jean Urban Fit</h3>
+                        <p>Comodidad y ajuste moderno</p>
+                        <span>S/ 104.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-m2" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1475178626620-a4d074967452?w=600&auto=format&fit=crop" alt="Jean celeste tiro alto mujer">
+                    <div class="producto-info">
+                        <h3>Jean Celeste High</h3>
+                        <p>Tiro alto y calce favorecedor</p>
+                        <span>S/ 94.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-h3" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1627999421551-6edd493626aa?w=600&auto=format&fit=crop" alt="Jean denim casual hombre">
+                    <div class="producto-info">
+                        <h3>Jean Denim Relaxed</h3>
+                        <p>Estilo diario con caída cómoda</p>
+                        <span>S/ 99.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-m3" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1546635834-78554e816d55?w=600&auto=format&fit=crop" alt="Jean azul casual mujer">
+                    <div class="producto-info">
+                        <h3>Jean Casual Blue</h3>
+                        <p>Versátil para cualquier look</p>
+                        <span>S/ 92.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-h4" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1585820117003-4d6aafa444ac?w=600&auto=format&fit=crop" alt="Pantalón jean oscuro hombre">
+                    <div class="producto-info">
+                        <h3>Jean Dark Street</h3>
+                        <p>Diseño contemporáneo urbano</p>
+                        <span>S/ 109.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-m4" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1548615661-5d58be81cb9f?w=600&auto=format&fit=crop" alt="Jean mom fit mujer">
+                    <div class="producto-info">
+                        <h3>Jean Mom Fit</h3>
+                        <p>Corte relajado y juvenil</p>
+                        <span>S/ 104.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-h5" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1638247025967-b4e38f787b76?w=600&auto=format&fit=crop" alt="Jean slim azul hombre">
+                    <div class="producto-info">
+                        <h3>Jean Slim Blue</h3>
+                        <p>Ajuste limpio y moderno</p>
+                        <span>S/ 96.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-m5" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1554214438-130ce3ff02fb?w=600&auto=format&fit=crop" alt="Jean skinny azul mujer">
+                    <div class="producto-info">
+                        <h3>Jean Skinny Classic</h3>
+                        <p>Ajuste perfecto y cómodo</p>
+                        <span>S/ 89.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-h6" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1629244032690-1c243449f90a?w=600&auto=format&fit=crop" alt="Jean indigo hombre">
+                    <div class="producto-info">
+                        <h3>Jean Índigo Premium</h3>
+                        <p>Tejido durable de alta calidad</p>
+                        <span>S/ 114.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-m6" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1578693082747-50c396cacd81?w=600&auto=format&fit=crop" alt="Jean recto mujer">
+                    <div class="producto-info">
+                        <h3>Jean Straight Fit</h3>
+                        <p>Silueta moderna de temporada</p>
+                        <span>S/ 109.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-h7" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1520516668418-3661351e2e54?w=600&auto=format&fit=crop" alt="Jean gris desgastado hombre">
+                    <div class="producto-info">
+                        <h3>Jean Gris Distressed</h3>
+                        <p>Acabado urbano desgastado</p>
+                        <span>S/ 119.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="pant-m7" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1547227795-33be3f89c971?w=600&auto=format&fit=crop" alt="Jean vintage mujer">
+                    <div class="producto-info">
+                        <h3>Jean Vintage Denim</h3>
+                        <p>Clásico atemporal con estilo</p>
+                        <span>S/ 114.90</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATEGORÍA: POLERAS -->
+        <section class="categoria">
+            <div class="categoria-header">
+                <div>
+                    <span class="etiqueta">03 / COLECCIÓN</span>
+                    <h2>Poleras y Hoodies</h2>
+                    <p>Prendas abrigadoras y cómodas para destacar en cualquier temporada.</p>
+                </div>
+
+                <div class="controles">
+                    <button onclick="desplazar('poleras', -1)" aria-label="Anterior">&#10094;</button>
+                    <button onclick="desplazar('poleras', 1)" aria-label="Siguiente">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="productos-slider" id="poleras">
+
+                <article class="producto-card" data-id="polera-h1" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&auto=format&fit=crop" alt="Polera gris básica hombre">
+                    <div class="producto-info">
+                        <h3>Polera Básica Gris</h3>
+                        <p>Simple, suave y abrigadora</p>
+                        <span>S/ 89.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-m1" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1508216310976-c518daae0cdc?w=600&auto=format&fit=crop" alt="Polera urbana mujer">
+                    <div class="producto-info">
+                        <h3>Polera Urbana Minimal</h3>
+                        <p>Diseño limpio y cómodo</p>
+                        <span>S/ 99.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-h2" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1565978771542-0db9ab9ad3de?w=600&auto=format&fit=crop" alt="Hoodie verde hombre">
+                    <div class="producto-info">
+                        <h3>Hoodie Forest Street</h3>
+                        <p>Corte urbano con capucha forrada</p>
+                        <span>S/ 109.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-m2" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1516195851888-6f1a981a862e?w=600&auto=format&fit=crop" alt="Hoodie rosa mujer">
+                    <div class="producto-info">
+                        <h3>Hoodie Pastel Rose</h3>
+                        <p>Franela suave de temporada</p>
+                        <span>S/ 109.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-h3" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1611817757591-c3f345024273?w=600&auto=format&fit=crop" alt="Hoodie gris urbano hombre">
+                    <div class="producto-info">
+                        <h3>Hoodie Classic Gris</h3>
+                        <p>Comodidad para todos los días</p>
+                        <span>S/ 104.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-m3" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1526476148966-98bd039463ea?w=600&auto=format&fit=crop" alt="Hoodie blanco mujer">
+                    <div class="producto-info">
+                        <h3>Hoodie White Cloud</h3>
+                        <p>Estilo fresco y minimalista</p>
+                        <span>S/ 114.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-h4" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1685328403732-64be6bb9d112?w=600&auto=format&fit=crop" alt="Hoodie oversize calle hombre">
+                    <div class="producto-info">
+                        <h3>Hoodie Oversize City</h3>
+                        <p>Inspiración streetwear auténtica</p>
+                        <span>S/ 119.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-m4" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1757495404191-e94ed7e70046?w=600&auto=format&fit=crop" alt="Hoodie oscuro mujer">
+                    <div class="producto-info">
+                        <h3>Hoodie Noir Edition</h3>
+                        <p>Abrigadora y con actitud</p>
+                        <span>S/ 119.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-h5" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1673092147872-5ddb03194341?w=600&auto=format&fit=crop" alt="Polera ladrillo urbano hombre">
+                    <div class="producto-info">
+                        <h3>Polera Heavy Street</h3>
+                        <p>Algodón reactivo de alto gramaje</p>
+                        <span>S/ 124.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-m5" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1596404129310-1ba3abeaed1e?w=600&auto=format&fit=crop" alt="Hoodie gris casual mujer">
+                    <div class="producto-info">
+                        <h3>Polera Cozy Grey</h3>
+                        <p>Suavidad y ajuste relajado</p>
+                        <span>S/ 104.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-h6" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1728394604722-c1007e3edf09?w=600&auto=format&fit=crop" alt="Hoodie azul hombre">
+                    <div class="producto-info">
+                        <h3>Hoodie Azul Deep</h3>
+                        <p>Estilo casual y deportivo</p>
+                        <span>S/ 114.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-m6" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1578470507807-3fc541d5f544?w=600&auto=format&fit=crop" alt="Hoodie capucha mujer">
+                    <div class="producto-info">
+                        <h3>Hoodie Urban Fit</h3>
+                        <p>Personalidad y abrigo diario</p>
+                        <span>S/ 124.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-h7" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1513789181297-6f2ec112c0bc?w=600&auto=format&fit=crop" alt="Hoodie negro hombre">
+                    <div class="producto-info">
+                        <h3>Hoodie Black Imperium</h3>
+                        <p>Diseño exclusivo streetwear</p>
+                        <span>S/ 129.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-m7" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1594656375376-64d56e2f3ed1?w=600&auto=format&fit=crop" alt="Polera gris streetwear mujer">
+                    <div class="producto-info">
+                        <h3>Hoodie Premium Grey</h3>
+                        <p>Corte amplio y acabado suave</p>
+                        <span>S/ 129.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="polera-h8" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1608745128320-9291dfb0e12d?w=600&auto=format&fit=crop" alt="Hoodie tech gris hombre">
+                    <div class="producto-info">
+                        <h3>Hoodie Tech Urban</h3>
+                        <p>Máximo confort para clima frío</p>
+                        <span>S/ 134.90</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CATEGORÍA: CASACAS -->
+        <section class="categoria">
+            <div class="categoria-header">
+                <div>
+                    <span class="etiqueta">04 / COLECCIÓN</span>
+                    <h2>Casacas y Chaquetas</h2>
+                    <p>El toque maestro para elevar tu outfit a la máxima expresión.</p>
+                </div>
+
+                <div class="controles">
+                    <button onclick="desplazar('casacas', -1)" aria-label="Anterior">&#10094;</button>
+                    <button onclick="desplazar('casacas', 1)" aria-label="Siguiente">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="productos-slider" id="casacas">
+
+                <article class="producto-card" data-id="casaca-h1" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1627637454030-5ddd536e06e5?w=600&auto=format&fit=crop" alt="Casaca borrego marrón hombre">
+                    <div class="producto-info">
+                        <h3>Casaca Sherpa Camel</h3>
+                        <p>Cuello de borrego y gran abrigo</p>
+                        <span>S/ 169.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-m1" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=600&auto=format&fit=crop" alt="Chaqueta marrón mujer">
+                    <div class="producto-info">
+                        <h3>Chaqueta Terracota</h3>
+                        <p>Diseño contemporáneo y versátil</p>
+                        <span>S/ 149.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-h2" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1556098539-3019e1bdf05e?w=600&auto=format&fit=crop" alt="Casaca negra cierre hombre">
+                    <div class="producto-info">
+                        <h3>Casaca Zip Negra</h3>
+                        <p>Estilo urbano limpio y moderno</p>
+                        <span>S/ 149.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-m2" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1577660002965-04865592fc60?w=600&auto=format&fit=crop" alt="Casaca denim azul mujer">
+                    <div class="producto-info">
+                        <h3>Casaca Denim Classic</h3>
+                        <p>Un clásico infaltable para tu outfit</p>
+                        <span>S/ 139.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-h3" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1555583743-991174c11425?w=600&auto=format&fit=crop" alt="Casaca jean azul hombre">
+                    <div class="producto-info">
+                        <h3>Casaca Denim Lavado</h3>
+                        <p>Clásico resistente de temporada</p>
+                        <span>S/ 144.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-m3" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1530862994178-a0cec9eb5388?w=600&auto=format&fit=crop" alt="Chaqueta negra mujer">
+                    <div class="producto-info">
+                        <h3>Chaqueta Black Street</h3>
+                        <p>Personalidad y corte moderno</p>
+                        <span>S/ 159.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-h4" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1608976198709-5e70a09b9ff0?w=600&auto=format&fit=crop" alt="Casaca marrón hombre">
+                    <div class="producto-info">
+                        <h3>Casaca Urban Brown</h3>
+                        <p>Comodidad y estilo atemporal</p>
+                        <span>S/ 159.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-m4" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1570641303692-9616321d4629?w=600&auto=format&fit=crop" alt="Chaqueta roja mujer">
+                    <div class="producto-info">
+                        <h3>Chaqueta Crimson</h3>
+                        <p>Color intenso para destacar</p>
+                        <span>S/ 164.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-h5" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1549237511-bbe6a0979d6a?w=600&auto=format&fit=crop" alt="Casaca denim negra hombre">
+                    <div class="producto-info">
+                        <h3>Casaca Denim Noir</h3>
+                        <p>Forro abrigador estilo streetwear</p>
+                        <span>S/ 174.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-m5" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1721746930135-f9401608be2f?w=600&auto=format&fit=crop" alt="Casaca puffer azul mujer">
+                    <div class="producto-info">
+                        <h3>Puffer Jacket Azul</h3>
+                        <p>Ligera, acolchada y abrigadora</p>
+                        <span>S/ 179.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-h6" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1630667208073-82d53b1db540?w=600&auto=format&fit=crop" alt="Blazer urbano gris hombre">
+                    <div class="producto-info">
+                        <h3>Chaqueta Smart Grey</h3>
+                        <p>Elegancia urbana contemporánea</p>
+                        <span>S/ 179.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-m6" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1715765308756-e687435169ac?w=600&auto=format&fit=crop" alt="Casaca acolchada verde mujer">
+                    <div class="producto-info">
+                        <h3>Puffer Olive Edition</h3>
+                        <p>Máximo abrigo con estilo moderno</p>
+                        <span>S/ 184.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-h7" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1551318181-655e9748c0a6?w=600&auto=format&fit=crop" alt="Casaca acolchada negra hombre">
+                    <div class="producto-info">
+                        <h3>Puffer Black Urban</h3>
+                        <p>Acolchado térmico para invierno</p>
+                        <span>S/ 189.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-m7" data-genero="mujer">
+                    <img src="https://images.unsplash.com/photo-1721746768961-0ff2b53998d3?w=600&auto=format&fit=crop" alt="Chaqueta azul marino mujer">
+                    <div class="producto-info">
+                        <h3>Chaqueta Navy Coast</h3>
+                        <p>Cortaviento cómodo y elegante</p>
+                        <span>S/ 169.90</span>
+                    </div>
+                </article>
+
+                <article class="producto-card" data-id="casaca-h8" data-genero="hombre">
+                    <img src="https://images.unsplash.com/photo-1553591589-2e96ef7eca65?w=600&auto=format&fit=crop" alt="Casaca de cuero negra hombre">
+                    <div class="producto-info">
+                        <h3>Casaca Leather Pro</h3>
+                        <p>Cuero negro clásico e imponente</p>
+                        <span>S/ 194.90</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h2>IMPERIUM THREADS</h2>
+                <p>Urban Muse Collection - Tu estilo, tu esencia, tu imperio.</p>
+            </div>
+
+            <div>
+                <h3>Explora</h3>
+                <a href="index.html">Inicio</a>
+                <a href="index2.html">Catálogo</a>
+                <a href="index3.html">Contacto</a>
+            </div>
+
+            <div>
+                <h3>Contáctanos</h3>
+                <p>sr.evil26@gmail.com</p>
+                <p>WhatsApp: +51 994 290 169</p>
+                <p>Lima, Perú</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Imperium Threads. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- ================================================================
+         SCRIPTS VINCULADOS A INDEX2.HTML (CATÁLOGO)
+         1. script.js   -> Configuración general, carruseles y botones de tarjetas
+         2. usuarios.js -> Botón "Ingresar / Hola, [Nombre]" hacia cuenta.html
+         3. filtros.js  -> Filtro por Hombre/Mujer, buscador y precio máximo
+         4. carrito.js  -> Añadir prendas, elegir talla y contador del carrito
+         ================================================================ -->
+    <script src="script.js"></script>
+    <script src="usuarios.js"></script>
+    <script src="filtros.js"></script>
+    <script src="carrito.js"></script>
+
+</body>
+</html>
